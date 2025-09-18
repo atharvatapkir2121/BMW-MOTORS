@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMW Motors - Car Shop</title>
+  <link rel="stylesheet" href="car-shop.css">
+  <!-- jQuery UI CSS for autocomplete styling -->
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <!-- Additional CSS for Improved Image Layout and Search Bar -->
+  <style>
+    /* ====== [ START: Navbar + Hamburger Menu CSS ] ====== */
+    /* नेव्हिगेशनचा बाह्य कंटेनर */
+    nav {
+      background-color: #ffffff; /* तुमचा मूळ रंग */
+      display: flex;
+      align-items: center;
+      padding: 80px 100px;
+    }
+
+    /* ब्रँड किंवा लोगो */
+    .nav-brand {
+      color: #fff;
+      font-size: 25px;
+      font-weight: bold;
+      text-decoration: none;
+      margin-right: auto; /* डाव्या बाजूला ठेवण्यासाठी */
+    }
+
+    /* हॅम्बर्गर आयकॉनला टॉगल करण्यासाठी इनपुट (लपवलेला) */
+    #menu-toggle {
+      display: none;
+    }
+
+    /* हॅम्बर्गर आयकॉन लेबल */
+    .menu-icon {
+      display: none; 
+      font-size: 30px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* नेव्हिगेशन लिस्ट */
+    nav ul {
+      list-style-type: none;
+      display: flex;
+      gap: 40px;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    nav ul li a {
+      background-color: transparent;
+      color: rgb(152, 8, 8);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 18px;
+      text-decoration: none;
+    }
+
+    nav ul li a:hover {
+      background-color: #0056b3;
+    }
+
+    /* ====== मोठ्या स्क्रीनसाठी (डेस्कटॉप) डिफ़ॉल्ट ====== */
+    @media (min-width: 769px) {
+      .menu-icon {
+        display: none; /* डेस्कटॉपवर हॅम्बर्गर दिसणार नाही */
+      }
+      nav ul {
+        flex-direction: row; 
+      }
+    }
+
+    /* ====== लहान स्क्रीन (मोबाईल/टॅबलेट) साठी ====== */
+    @media (max-width: 768px) {
+      /* हॅम्बर्गर आयकॉन दिसेल */
+      .menu-icon {
+        display: block; 
+      }
+
+      /* लहान स्क्रीनवर मेनू आधी लपवून ठेवायचा */
+      nav ul {
+        position: absolute;
+        top: 60px; /* नेव्हिगेशनच्या उंचीच्या खाली */
+        left: 0;
+        right: 0;
+        background-color: #007BFF;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        margin: 0;
+        padding: 0;
+        max-height: 0; /* लपलेला मेनू */
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+      }
+
+      /* जेव्हा #menu-toggle चे मूल्य checked असेल तेव्हा मेनू दिसावा */
+      #menu-toggle:checked ~ ul {
+        max-height: 300px; /* मेनू आयटम्स किती वाढतील त्यानुसार बदलू शकता */
+      }
+
+      nav ul li a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 25px 0;
+        border-bottom: 1px solid #0056b3; /* विभागण्यासाठी */
+      }
+    }
+    /* ====== [ END: Navbar + Hamburger Menu CSS ] ====== */
+
+    /* ====== Improved image styling ====== */
+    .car-item img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Car Search Filter Styling */
+    .car-search {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .car-search input {
+      width: 80%;
+      max-width: 400px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    
+    /* इतर सेक्शन्ससाठी तुम्ही हवे तसे CSS जोडू शकता */
+
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar with Logo on the left and links on the right -->
+  <nav>
+    <div class="container">
+     
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="car-shop.html">Car Shop</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  
+
+  <!-- Car Shop Section -->
+  <section class="car-shop">
+    <h1>BMW MOTORS</h1>
+    <!-- Car Search Filter Feature with autocomplete -->
+    <div class="car-search">
+      <input type="text" id="carSearchInput" placeholder="Search Cars...">
+    </div>
+    <div class="car-list">
+      <!-- Car Items Start -->
+      <!-- BMW X5 -->
+      <div class="car-item">
+        <img src="https://stimg.cardekho.com/images/carexteriorimages/630x420/BMW/X5-2023/10452/1688992642182/front-left-side-47.jpg?tr=w-664" alt="BMW X5">
+        <h3>BMW X5</h3>
+        <p>Luxury SUV with powerful performance and premium comfort.</p>
+        <p><strong>Price: Rs. 97.00 Lakh - 1.12 Crore</strong></p>
+        <div class="action-buttons">
+          <a href="BMWX5.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW M3 -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/370x208/cw/ec/33171/BMW-M3-Exterior-119388.jpg?wm=0&q=80" alt="BMW M3">
+        <h3>BMW M3</h3>
+        <p>High-performance sports sedan with exceptional handling.</p>
+        <p><strong>Price: Rs.1.47 Cr</strong></p>
+        <div class="action-buttons">
+          <a href="BMWM3.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW 7 Series -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/132513/7-series-exterior-right-front-three-quarter-3.jpeg?isig=0&q=80" alt="BMW 7 Series">
+        <h3>BMW 7 Series</h3>
+        <p>Elegant sedan offering unmatched luxury and technology.</p>
+        <p><strong>Price: Rs. 1.82 - 1.85 Crore</strong></p>
+        <div class="action-buttons">
+          <a href="bmw7series.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW X6 -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/41375/x6-exterior-right-front-three-quarter.jpeg?q=80" alt="BMW X6">
+        <h3>BMW X6</h3>
+        <p>Stylish coupe-like SUV with cutting-edge features.</p>
+        <p><strong>Price: Rs. 1.82 - 1.85 Crore</strong></p>
+        <div class="action-buttons">
+          <a href="bmw%20x6.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW i8 -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/664x374/cw/ec/18023/BMW-i8-Exterior-114972.jpg?wm=0&q=80" alt="BMW i8">
+        <h3>BMW i8</h3>
+        <p>Hybrid sports car with futuristic design and performance.</p>
+        <p><strong>Price: Rs. 2.62 Crore</strong></p>
+        <div class="action-buttons">
+          <a href="bmw%20i8.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW Z4 -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/149075/z4-exterior-right-front-three-quarter-2.jpeg?isig=0&q=80" alt="BMW Z4">
+        <h3>BMW Z4</h3>
+        <p>Luxury roadster with sleek design and thrilling drive.</p>
+        <p><strong>Price: Rs. 90.90 Lakh</strong></p>
+        <div class="action-buttons">
+          <a href="bmw%20z4.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW X3 -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/110503/x3-exterior-right-front-three-quarter-3.jpeg?isig=0&q=80" alt="BMW X3">
+        <h3>BMW X3</h3>
+        <p>Compact luxury SUV with versatility and premium quality.</p>
+        <p><strong>Price: Rs. 75.80 - 77.80 Lakh</strong></p>
+        <div class="action-buttons">
+          <a href="bmw%20x3.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW 5 Series -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/175183/new-5-series-exterior-right-front-three-quarter.jpeg?isig=0&q=80" alt="BMW 5 Series">
+        <h3>BMW 5 Series</h3>
+        <p>Executive sedan with cutting-edge technology and comfort.</p>
+        <p><strong>Price: 86.70 Lakh</strong></p>
+        <div class="action-buttons">
+          <a href="bmw%205%20series.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW M4 -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/176129/m4-competition-exterior-right-front-three-quarter.jpeg?isig=0&q=80" alt="BMW M4">
+        <h3>BMW M4</h3>
+        <p>Powerful coupe with a striking design and advanced features.</p>
+        <p><strong>Price: Rs. 1.53 - 1.89 Crore</strong></p>
+        <div class="action-buttons">
+          <a href="bmw%20m4.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW X7 -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/136217/x7-exterior-right-front-three-quarter-8.jpeg?isig=0&q=80" alt="BMW X7">
+        <h3>BMW X7</h3>
+        <p>Luxury full-size SUV with exceptional space and performance.</p>
+        <p><strong>Price: Rs. 1.30 - 1.34 Crore</strong></p>
+        <div class="action-buttons">
+          <a href="bmw%20x7.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW i4 -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/109123/i4-exterior-right-front-three-quarter.jpeg?isig=0&q=80" alt="BMW i4">
+        <h3>BMW i4</h3>
+        <p>All-electric sedan offering innovative technology and comfort.</p>
+        <p><strong>Price: Rs. 72.50 - 77.50 Lakh</strong></p>
+        <div class="action-buttons">
+          <a href="bmw%20i4.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW iX -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/108499/ix-exterior-right-front-three-quarter-3.jpeg?isig=0&q=80" alt="BMW iX">
+        <h3>BMW iX</h3>
+        <p>Electric SUV redefining luxury and sustainability.</p>
+        <p><strong>Price: Rs. 1.21 - 1.40 Crore</strong></p>
+        <div class="action-buttons">
+          <a href="bmw%20ix.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW M8 -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/47278/m8-exterior-right-front-three-quarter-2.jpeg?isig=0&q=80" alt="BMW M8">
+        <h3>BMW M8</h3>
+        <p>Luxury coupe with unmatched performance and elegance.</p>
+        <p><strong>Price: Rs. 2.44 Crore</strong></p>
+        <div class="action-buttons">
+          <a href="bmw%20m8.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW X2 -->
+      <div class="car-item">
+        <img src="https://stimg.cardekho.com/images/carexteriorimages/630x420/BMW/BMW-X2/1994/1550825278320/front-left-side-47.jpg?tr=w-664" alt="BMW X2">
+        <h3>BMW X2</h3>
+        <p>Compact SUV with sporty design and dynamic drive.</p>
+        <p><strong>Price: Rs.45 Lakh</strong></p>
+        <div class="action-buttons">
+          <a href="BMW%20X2.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW 3 Series -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/664x374/cw/ec/37067/BMW-3-Series-Exterior-167583.jpg?wm=0&q=80" alt="BMW 3 Series">
+        <h3>BMW 3 Series</h3>
+        <p>Iconic sports sedan with excellent driving dynamics.</p>
+        <p><strong>Price: Rs. 41.40 - 52.90 Lakh</strong></p>
+        <div class="action-buttons">
+          <a href="bmw%203%20series.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW M5 -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/192747/m5-exterior-right-front-three-quarter-2.jpeg?isig=0&q=80" alt="BMW M5">
+        <h3>BMW M5</h3>
+        <p>High-performance sedan with cutting-edge technology.</p>
+        <p><strong>Price: Rs. 1.99 Crore</strong></p>
+        <div class="action-buttons">
+          <a href="bmw%20M5.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW i3 -->
+      <div class="car-item">
+        <img src="https://stimg.cardekho.com/images/carexteriorimages/630x420/BMW/BMW-i3/1540/1554467107207/front-left-side-47.jpg?tr=w-664" alt="BMW i3">
+        <h3>BMW i3</h3>
+        <p>Compact electric car perfect for urban driving.</p>
+        <p><strong>Price: Price To Be Announced<br>Expected Launch Date : Not Yet Announced</strong></p>
+        <div class="action-buttons">
+          <a href="bmw%20i3.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW X1 -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/140591/x1-exterior-right-front-three-quarter-7.jpeg?isig=0&q=80" alt="BMW X1">
+        <h3>BMW X1</h3>
+        <p>Compact luxury SUV with a spacious interior and agility.</p>
+        <p><strong>Price: Rs. 49.90 - 52.90 Lakh</strong></p>
+        <div class="action-buttons">
+          <a href="bmw%20x1.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW M2 -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/150125/m2-exterior-right-front-three-quarter-3.jpeg?isig=0&q=80" alt="BMW M2">
+        <h3>BMW M2</h3>
+        <p>Compact coupe with powerful performance and sharp handling.</p>
+        <p><strong>Price: Rs. 1.03 Crore</strong></p>
+        <div class="action-buttons">
+          <a href="bmw%20m2.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- BMW 4 Series -->
+      <div class="car-item">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/111981/m4-competition-exterior-right-front-three-quarter-2.jpeg?isig=0&q=80" alt="BMW 4 Series">
+        <h3>BMW 4 Series</h3>
+        <p>Elegant coupe with premium features and dynamic drive.</p>
+        <p><strong>Price: Rs.55 Lakh</strong></p>
+        <div class="action-buttons">
+          <a href="bmw%204%20series.html" class="btn">Book Now</a>
+        </div>
+      </div>
+      <!-- Car Items End -->
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2025 BMW Motors. All rights reserved.</p>
+  </footer>
+
+  <!-- jQuery and jQuery UI Scripts for Autocomplete -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <script>
+    $(function() {
+     
+      var availableCars = [
+        "BMW X5", "BMW M3", "BMW 7 Series", "BMW X6", "BMW i8",
+        "BMW Z4", "BMW X3", "BMW 5 Series", "BMW M4", "BMW X7",
+        "BMW i4", "BMW iX", "BMW M8", "BMW X2", "BMW 3 Series",
+        "BMW M5", "BMW i3", "BMW X1", "BMW M2", "BMW 4 Series"
+      ];
+      
+      // jQuery UI Autocomplete
+      $("#carSearchInput").autocomplete({
+        source: availableCars,
+        select: function(event, ui) {
+          
+          $(".car-item").each(function() {
+            var carName = $(this).find("h3").text();
+            if(carName.toLowerCase() === ui.item.value.toLowerCase()){
+              $(this).show();
+            } else {
+              $(this).hide();
+            }
+          });
+        }
+      });
+      
+     
+      $("#carSearchInput").on("input", function(){
+        if(!$(this).val()){
+          $(".car-item").show();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

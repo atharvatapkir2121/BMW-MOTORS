@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      background: linear-gradient(120deg, #0f0c29, #302b63, #24243e);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+    }
+    .container {
+      max-width: 400px;
+      width: 90%;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+    .form-control {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      border-radius: 10px;
+      padding-right: 50px; /* extra space for icon */
+    }
+    .btn {
+      background: linear-gradient(90deg, #ff416c, #ff4b2b);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .btn:hover {
+      background: linear-gradient(90deg, #ff4b2b, #ff416c);
+    }
+    .password-container {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+    .toggle-password {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: white;
+      font-size: 18px;
+      z-index: 2;
+    }
+    .error-text {
+      color: #ff4b2b;
+      font-size: 14px;
+      display: none;
+      margin-top: 0.5rem;
+    }
+    .success-text {
+      color: #28a745;
+      font-size: 14px;
+      display: none;
+      margin-top: 0.5rem;
+    }
+    #password-strength {
+      font-size: 14px;
+      margin-top: 0.5rem;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Sign Up</h2>
+    <form id="signup-form" action="#" method="POST">
+      <div class="mb-3">
+        <label for="signup-name" class="form-label">Full Name</label>
+        <input type="text" class="form-control" name="name" id="signup-name" required />
+      </div>
+      <div class="mb-3">
+        <label for="signup-email" class="form-label">Email Address</label>
+        <input type="email" class="form-control" name="email" id="signup-email" required />
+      </div>
+      <div class="mb-3 password-container">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" name="password" id="password" required />
+        <i class="fa fa-eye toggle-password" id="togglePassword"></i>
+        <small id="password-strength" class="form-text"></small>
+      </div>
+      <div class="mb-3 password-container">
+        <label for="confirm-password" class="form-label">Confirm Password</label>
+        <input type="password" class="form-control" name="confirm_password" id="confirm-password" required />
+        <i class="fa fa-eye toggle-password" id="toggleConfirmPassword"></i>
+        <small id="match-message" class="success-text">Passwords match!</small>
+        <small id="password-error" class="error-text">Passwords do not match!</small>
+      </div>
+      <button type="submit" class="btn">Sign Up</button>
+      <p class="text-center mt-2">
+        Already have an account? <a href="login.html">Login</a>
+      </p>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const password = document.getElementById("password");
+      const confirmPassword = document.getElementById("confirm-password");
+      const passwordError = document.getElementById("password-error");
+      const matchMessage = document.getElementById("match-message");
+      const passwordStrengthIndicator = document.getElementById("password-strength");
+      const signupForm = document.getElementById("signup-form");
+
+      // Toggle password visibility for both password fields
+      document.getElementById("togglePassword").addEventListener("click", function () {
+        togglePasswordVisibility(password, this);
+      });
+      document.getElementById("toggleConfirmPassword").addEventListener("click", function () {
+        togglePasswordVisibility(confirmPassword, this);
+      });
+
+      function togglePasswordVisibility(input, icon) {
+        if (input.type === "password") {
+          input.type = "text";
+          icon.classList.remove("fa-eye");
+          icon.classList.add("fa-eye-slash");
+        } else {
+          input.type = "password";
+          icon.classList.remove("fa-eye-slash");
+          icon.classList.add("fa-eye");
+        }
+      }
+
+      // Function to check password strength
+      function checkPasswordStrength(pwd) {
+        let strength = 0;
+        if (pwd.length >= 8) strength++;
+        if (/[a-z]/.test(pwd)) strength++;
+        if (/[A-Z]/.test(pwd)) strength++;
+        if (/[0-9]/.test(pwd)) strength++;
+        if (/[\W]/.test(pwd)) strength++;
+        return strength;
+      }
+
+      // Update password strength indicator
+      function updatePasswordStrength() {
+        const pwd = password.value;
+        const strength = checkPasswordStrength(pwd);
+        let strengthText = "";
+        let color = "";
+        if (pwd.length === 0) {
+          strengthText = "";
+        } else if (strength <= 2) {
+          strengthText = "Weak Password";
+          color = "red";
+        } else if (strength <= 4) {
+          strengthText = "Medium Password";
+          color = "orange";
+        } else {
+          strengthText = "Strong Password";
+          color = "green";
+        }
+        passwordStrengthIndicator.textContent = strengthText;
+        passwordStrengthIndicator.style.color = color;
+      }
+
+      // Validate if passwords match and update verification message
+      function validatePasswordMatch() {
+        if (confirmPassword.value === "") {
+          passwordError.style.display = "none";
+          matchMessage.style.display = "none";
+          return;
+        }
+        if (password.value === confirmPassword.value) {
+          passwordError.style.display = "none";
+          matchMessage.style.display = "block";
+        } else {
+          passwordError.style.display = "block";
+          matchMessage.style.display = "none";
+        }
+      }
+
+      // Update password strength on input
+      password.addEventListener("input", function () {
+        updatePasswordStrength();
+        validatePasswordMatch();
+      });
+      // Validate match on confirm password input
+      confirmPassword.addEventListener("input", validatePasswordMatch);
+
+      // On form submission, if passwords match, redirect to login page
+      signupForm.addEventListener("submit", function (event) {
+        event.preventDefault(); // Prevent actual form submission
+        if (password.value !== confirmPassword.value) {
+          passwordError.style.display = "block";
+          matchMessage.style.display = "none";
+        } else {
+          passwordError.style.display = "none";
+          matchMessage.style.display = "block";
+          // Here you can add any additional signup logic (e.g., storing user data)
+          alert("Account created successfully! Redirecting to login page...");
+          window.location.href = "login.html"; // Redirect to login page
+        }
+      });
+    });
+  </script>
+</body>
+</html>

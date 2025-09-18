@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMW M3 - The Ultimate High-Performance Sedan</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+    /* Header Section */
+    .header {
+      text-align: center;
+      padding: 60px 20px;
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      margin-bottom: 40px;
+    }
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #000;
+      margin-bottom: 20px;
+    }
+    .header p {
+      font-size: 1.1rem;
+      color: #666;
+      max-width: 800px;
+      margin: 0 auto 30px;
+    }
+    .header img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+    .btn-book {
+      background-color: #007bff;
+      color: white;
+      padding: 12px 30px;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+    .btn-book:hover {
+      background-color: #0056b3;
+    }
+    /* Section Style */
+    .section {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+    }
+    .section h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #000;
+      margin-bottom: 20px;
+    }
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .table th, .table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    .table th {
+      font-weight: 600;
+      color: #000;
+    }
+    .table td {
+      color: #555;
+    }
+    /* Image Slider */
+    .image-slider {
+      position: relative;
+      max-width: 100%;
+      overflow: hidden;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+    .image-slider img {
+      width: 100%;
+      display: none;
+      border-radius: 12px;
+    }
+    .image-slider img.active {
+      display: block;
+    }
+    .slider-controls {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+    }
+    .slider-controls button {
+      background-color: rgba(0,0,0,0.6);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: background-color 0.3s ease;
+    }
+    .slider-controls button:hover {
+      background-color: rgba(0,0,0,0.8);
+    }
+    /* EMI Calculator Styles */
+    .emi-tab {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #007bff;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: background-color 0.3s ease;
+      z-index: 101;
+    }
+    .emi-tab:hover {
+      background-color: #0056b3;
+    }
+    .emi-cart {
+      position: fixed;
+      right: -400px;
+      top: 0;
+      width: 400px;
+      height: 100%;
+      background-color: #fff;
+      box-shadow: -4px 0 12px rgba(0,0,0,0.1);
+      transition: right 0.3s ease;
+      padding: 20px;
+      z-index: 100;
+      border-left: 4px solid #007bff;
+    }
+    .emi-cart.active {
+      right: 0;
+    }
+    .emi-cart h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #000;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .emi-cart h3 .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #666;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+    .emi-cart h3 .close-btn:hover {
+      color: #000;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 5px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn-primary {
+      background-color: #007bff;
+      border: none;
+      padding: 10px 20px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+    }
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+    /* Animated EMI Result */
+    #emiResult {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #28a745;
+      margin-top: 15px;
+      min-height: 30px;
+    }
+    /* Loading Dots Animation */
+    .loading-dots::after {
+      content: "";
+      display: inline-block;
+      width: 1em;
+      text-align: left;
+      animation: dots 1s steps(5, end) infinite;
+    }
+    @keyframes dots {
+      0%, 20% { content: ""; }
+      40% { content: "."; }
+      60% { content: ".."; }
+      80%, 100% { content: "..."; }
+    }
+    /* Footer Style */
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      background-color: #fff;
+      border-top: 1px solid #eee;
+      color: #777;
+    }
+    footer a {
+      color: #007bff;
+      margin: 0 5px;
+      font-size: 1.2rem;
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: #0056b3;
+    }
+    /* Responsive Adjustments */
+    @media (max-width: 767px) {
+      .header h1 {
+        font-size: 2rem;
+      }
+      .header p {
+        font-size: 1rem;
+      }
+      .btn-book {
+        font-size: 1rem;
+        padding: 10px 20px;
+      }
+      .emi-cart {
+        width: 100%;
+        right: -100%;
+      }
+      .emi-cart.active {
+        right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header Section -->
+    <div class="header">
+      <h1>BMW M3</h1>
+      <p>
+        The BMW M3 is the ultimate high-performance sedan that redefines driving dynamics.
+        With its potent 3.0L M TwinPower Turbo Inline-6 engine, razor-sharp handling, and aggressive design,
+        the M3 delivers an exhilarating experience on every drive.
+      </p>
+      <div class="image-slider">
+        <!-- Replace these URLs with your actual BMW M3 images -->
+        <img src="photos cars/m3 front.jpg" alt="BMW M3 Front View" class="active">
+        <img src="photos cars/m3 intt.jpg" alt="BMW M3 Interior">
+        <img src="photos cars/m3 back.webp" alt="BMW M3 Side View">
+        <div class="slider-controls">
+          <button onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+          <button onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+      <!-- Booking Link -->
+      <a href="booking.html?car=BMW%20M3&price=1.20%20Cr" class="btn btn-primary btn-book">
+        <i class="fas fa-car"></i> Book BMW M3 Now
+      </a>
+    </div>
+
+    <!-- Specifications Section -->
+    <div class="section">
+      <h2>BMW M3 Specifications</h2>
+      <table class="table">
+        <tr>
+          <th>Engine</th>
+          <td>3.0L BMW M TwinPower Turbo Inline-6</td>
+        </tr>
+        <tr>
+          <th>Power</th>
+          <td>473 bhp (Standard) / 503 bhp (Competition)</td>
+        </tr>
+        <tr>
+          <th>Torque</th>
+          <td>550 Nm (Standard) / 650 Nm (Competition)</td>
+        </tr>
+        <tr>
+          <th>Transmission</th>
+          <td>6-Speed Manual / 8-Speed Automatic</td>
+        </tr>
+        <tr>
+          <th>Drivetrain</th>
+          <td>RWD</td>
+        </tr>
+        <tr>
+          <th>0-100 km/h</th>
+          <td>4.4 sec (Standard) / 4.1 sec (Competition)</td>
+        </tr>
+        <tr>
+          <th>Top Speed</th>
+          <td>280 km/h (electronically limited)</td>
+        </tr>
+        <tr>
+          <th>Fuel Efficiency</th>
+          <td>10-12 km/l</td>
+        </tr>
+        <tr>
+          <th>Price (₹)</th>
+          <td>₹1,54,00,000</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Pros & Cons Section -->
+    <div class="section">
+      <h2>BMW M3 - Pros & Cons</h2>
+      <table class="table">
+        <tr>
+          <th>Pros</th>
+          <th>Cons</th>
+        </tr>
+        <tr>
+          <td>Exhilarating performance and precision handling</td>
+          <td>Limited rear-seat space</td>
+        </tr>
+        <tr>
+          <td>Aggressive and iconic design</td>
+          <td>High maintenance costs</td>
+        </tr>
+        <tr>
+          <td>State-of-the-art technology and driver aids</td>
+          <td>Firm ride quality due to performance tuning</td>
+        </tr>
+        <tr>
+          <td>Dual personality with Standard and Competition variants</td>
+          <td>Stiff suspension might not suit all daily drives</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Comparison Section -->
+    <div class="section">
+      <h2>Compare BMW M3 with Competitors</h2>
+      <table class="table">
+        <tr>
+          <th>Feature</th>
+          <th>BMW M3</th>
+          <th>Mercedes-AMG C63</th>
+          <th>Audi RS5</th>
+          <th>Lexus RC F</th>
+        </tr>
+        <tr>
+          <td>Engine</td>
+          <td>3.0L M TwinPower Turbo I6</td>
+          <td>4.0L Biturbo V8</td>
+          <td>2.9L Twin-Turbo V6</td>
+          <td>5.0L V8</td>
+        </tr>
+        <tr>
+          <td>Power</td>
+          <td>473/503 bhp</td>
+          <td>469 bhp</td>
+          <td>450 bhp</td>
+          <td>472 bhp</td>
+        </tr>
+        <tr>
+          <td>Torque</td>
+          <td>550/650 Nm</td>
+          <td>650 Nm</td>
+          <td>600 Nm</td>
+          <td>500 Nm</td>
+        </tr>
+        <tr>
+          <td>0-100 km/h</td>
+          <td>4.4/4.1 sec</td>
+          <td>4.0 sec</td>
+          <td>3.9 sec</td>
+          <td>4.5 sec</td>
+        </tr>
+        <tr>
+          <td>Top Speed</td>
+          <td>280 km/h</td>
+          <td>250 km/h</td>
+          <td>280 km/h</td>
+          <td>250 km/h</td>
+        </tr>
+        <tr>
+          <td>Price (₹)</td>
+          <td>₹1,54,00,000</td>
+          <td>₹1,15,00,000</td>
+          <td>₹1,10,00,000</td>
+          <td>₹1,30,00,000</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- EMI Calculator Tab & Cart -->
+  <div class="emi-tab" onclick="toggleEMICart()">EMI Calculator</div>
+  <div class="emi-cart" id="emiCart">
+    <h3>
+      EMI Calculator
+      <button class="close-btn" onclick="toggleEMICart()">&times;</button>
+    </h3>
+    <div class="form-group">
+      <label>Car Price (₹)</label>
+      <input type="text" class="form-control" id="carPrice" placeholder="Enter car price" onblur="formatInput(this)" onfocus="removeFormatting(this)">
+    </div>
+    <div class="form-group">
+      <label>Down Payment (₹)</label>
+      <input type="text" class="form-control" id="downPayment" placeholder="Enter down payment" onblur="formatInput(this)" onfocus="removeFormatting(this)">
+    </div>
+    <div class="form-group">
+      <label>Loan Term (Years) <small class="text-muted">(Max 10 years)</small></label>
+      <input type="number" class="form-control" id="loanTerm" placeholder="Enter loan term">
+    </div>
+    <div class="form-group">
+      <label>Interest Rate (%)</label>
+      <input type="number" class="form-control" id="interestRate" placeholder="Enter interest rate">
+    </div>
+    <button class="btn btn-primary" onclick="calculateEMI()">Calculate EMI</button>
+    <div id="emiResult" class="mt-3"></div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2025 BMW Motors. All rights reserved.</p>
+    <div>
+      <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+    </div>
+  </footer>
+
+  <!-- External Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Image Slider Functionality
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.image-slider img');
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+    }
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+    // Auto-slide every 5 seconds
+    setInterval(nextSlide, 5000);
+  
+    // EMI Calculator Functions
+    function toggleEMICart() {
+      const emiCart = document.getElementById('emiCart');
+      emiCart.classList.toggle('active');
+      if (emiCart.classList.contains('active')) {
+        // Set default car price (₹1,20,00,000) without formatting so that formatting happens on blur
+        document.getElementById('carPrice').value = 15400000;
+      }
+    }
+  
+    // Format input with comma separators on blur
+    function formatInput(input) {
+      let value = input.value.replace(/,/g, '');
+      if (value === '' || isNaN(value)) return;
+      input.value = parseFloat(value).toLocaleString('en-IN');
+    }
+  
+    // Remove formatting on focus so user can type cleanly
+    function removeFormatting(input) {
+      input.value = input.value.replace(/,/g, '');
+    }
+  
+    // Animate EMI value from 0 to final EMI (optional)
+    function animateValue(obj, start, end, duration) {
+      let startTime = null;
+      function step(timestamp) {
+        if (!startTime) startTime = timestamp;
+        let progress = timestamp - startTime;
+        let current = Math.min(start + (end - start) * (progress / duration), end);
+        obj.textContent = "EMI: ₹" + current.toFixed(2);
+        if (progress < duration) {
+          requestAnimationFrame(step);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+  
+    function calculateEMI() {
+      const carPrice = parseFloat(document.getElementById('carPrice').value.replace(/,/g, ''));
+      const downPayment = parseFloat(document.getElementById('downPayment').value.replace(/,/g, ''));
+      const loanTerm = parseInt(document.getElementById('loanTerm').value);
+      const interestRate = parseFloat(document.getElementById('interestRate').value);
+  
+      if (isNaN(carPrice) || isNaN(downPayment) || isNaN(loanTerm) || isNaN(interestRate)) {
+        alert("Please enter valid values!");
+        return;
+      }
+      
+      if (loanTerm > 10) {
+        alert("Maximum loan term allowed is 10 years.");
+        return;
+      }
+  
+      const loanAmount = carPrice - downPayment;
+      const monthlyRate = (interestRate / 100) / 12;
+      const numberOfPayments = loanTerm * 12;
+      let emi;
+      if (monthlyRate === 0) {
+        emi = loanAmount / numberOfPayments;
+      } else {
+        emi = (loanAmount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -numberOfPayments));
+      }
+      const emiFormatted = emi.toFixed(2);
+      document.getElementById('emiResult').innerHTML = `<strong>EMI: ₹${emiFormatted}</strong>`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMW Booking Receipt</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: 'Poppins', sans-serif;
+    }
+    .container {
+      margin-top: 50px;
+    }
+    .receipt-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #007bff;
+    }
+    /* Watermark effect */
+    .receipt-container::before {
+      content: "BMW";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      font-size: 100px;
+      color: rgba(0, 123, 255, 0.1);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .receipt-container * {
+      position: relative;
+      z-index: 1;
+    }
+    .receipt-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .receipt-header img {
+      max-width: 100px;
+      margin-bottom: 10px;
+    }
+    .receipt-header h2 {
+      font-size: 32px;
+      color: #007bff;
+      margin: 0;
+    }
+    .receipt-details {
+      margin-top: 20px;
+    }
+    .receipt-details p {
+      font-size: 18px;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+    .divider {
+      border-top: 2px dashed #007bff;
+      margin: 20px 0;
+    }
+    /* Hide elements for printing */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        -webkit-print-color-adjust: exact;
+      }
+    }
+    .thank-you {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 600;
+      color: #007bff;
+      margin-top: 20px;
+    }
+    .contact-info {
+      margin-top: 30px;
+      font-size: 16px;
+      color: #6c757d;
+      text-align: center;
+    }
+    .contact-info h5 {
+      margin-bottom: 10px;
+    }
+    .confirmation-message {
+      display: none;
+      font-size: 20px;
+      color: #28a745;
+      text-align: center;
+      margin-top: 20px;
+      animation: fadeIn 2s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <div class="receipt-container" id="receipt-container">
+      <div class="receipt-header">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg" alt="BMW Logo">
+        <h2>Booking Receipt</h2>
+      </div>
+      <div id="receipt-details" class="receipt-details">
+        <!-- Receipt content will be inserted here dynamically -->
+      </div>
+      <div class="divider"></div>
+      <!-- Buttons for additional actions (wrapped in .no-print so they don't appear on print/PDF) -->
+      <div class="no-print">
+        <button class="btn btn-primary" id="save-receipt">
+          <i class="fas fa-save"></i> Save Receipt as Image
+        </button>
+        <button class="btn btn-success" id="download-pdf">
+          <i class="fas fa-file-pdf"></i> Download as PDF
+        </button>
+        <button class="btn btn-secondary" id="print-receipt">
+          <i class="fas fa-print"></i> Print Receipt
+        </button>
+        <button class="btn btn-warning" id="share-receipt">
+          <i class="fas fa-share-alt"></i> Share Receipt
+        </button>
+        <button class="btn btn-primary" id="back-home">
+          <i class="fas fa-home"></i> Back to Home
+        </button>
+      </div>
+      <div id="confirmation-message" class="confirmation-message">
+        <p>Booking Confirmed! Your receipt is ready to download.</p>
+      </div>
+      <div class="thank-you">
+        Thank you for booking with BMW!
+      </div>
+      <div class="contact-info">
+        <h5>Contact Us:</h5>
+        <p>Email: social@bmw-bavariamotors.in</p>
+        <p>Phone: 08882990999</p>
+        <p>Address: 15 B, Wellesley Road, beside Lal Deval Society Road, Camp, Pune, Maharashtra 411001</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Modal -->
+  <div class="modal fade" id="shareModal" tabindex="-1" aria-labelledby="shareModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="shareModalLabel">Share Receipt</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Here is my BMW booking receipt. Check it out:</p>
+          <p>
+            <a href="http://127.0.0.1:5500/receipt.html" target="_blank">
+              Click here to view your receipt
+            </a>
+          </p>
+          <hr>
+          <div class="d-grid gap-2">
+            <button class="btn btn-success" id="shareWhatsApp">Share via WhatsApp</button>
+            <button class="btn btn-primary" id="shareEmail">Share via Email</button>
+            <button class="btn btn-secondary" id="copyLink">Copy Link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- External Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Helper functions to hide and show action buttons
+    function hideActionButtons() {
+      document.querySelectorAll('.no-print').forEach(btn => {
+        btn.style.display = 'none';
+      });
+    }
+
+    function showActionButtons() {
+      document.querySelectorAll('.no-print').forEach(btn => {
+        btn.style.display = 'block';
+      });
+    }
+
+    // Load booking data from localStorage and add a booking reference if not present
+    window.addEventListener('DOMContentLoaded', function () {
+      let bookingData = JSON.parse(localStorage.getItem('bookingData'));
+      
+      if (bookingData) {
+        // Generate a booking reference if not already present
+        if (!bookingData.bookingReference) {
+          bookingData.bookingReference = "BMW" + Math.floor(100000 + Math.random() * 900000);
+          localStorage.setItem('bookingData', JSON.stringify(bookingData));
+        }
+
+        // मुख्य रसीद जानकारी
+        let receiptDetails = `
+          <p><strong>Booking Reference:</strong> ${bookingData.bookingReference}</p>
+          <p><strong>Customer Name:</strong> ${bookingData.customerName}</p>
+          <p><strong>Email:</strong> ${bookingData.customerEmail}</p>
+          <p><strong>Phone:</strong> ${bookingData.customerPhone}</p>
+          <p><strong>Address:</strong> ${bookingData.customerAddress}</p>
+          <p><strong>Car Model:</strong> ${bookingData.carModel}</p>
+          <p><strong>Price:</strong> ${bookingData.carPrice}</p>
+          <p><strong>Booking Date:</strong> ${bookingData.bookingDate}</p>
+          <p><strong>Delivery Date:</strong> ${bookingData.deliveryDate}</p>
+        `;
+
+        // अतिरिक्त कार जानकारी (यदि उपलब्ध हो)
+        if (bookingData.carColor) {
+          receiptDetails += `<p><strong>Car Color:</strong> ${bookingData.carColor}</p>`;
+        }
+        if (bookingData.carVariant) {
+          receiptDetails += `<p><strong>Car Variant:</strong> ${bookingData.carVariant}</p>`;
+        }
+        if (bookingData.carEngine) {
+          receiptDetails += `<p><strong>Engine:</strong> ${bookingData.carEngine}</p>`;
+        }
+        if (bookingData.carMileage) {
+          receiptDetails += `<p><strong>Mileage:</strong> ${bookingData.carMileage}</p>`;
+        }
+
+        document.getElementById('receipt-details').innerHTML = receiptDetails;
+      }
+    });
+
+    // Save Receipt as Image using html2canvas
+    document.getElementById('save-receipt').addEventListener('click', function () {
+      const receiptElement = document.getElementById('receipt-container');
+      hideActionButtons();
+      html2canvas(receiptElement).then(function (canvas) {
+        const imgData = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.href = imgData;
+        link.download = 'BMW_Booking_Receipt.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        document.getElementById('confirmation-message').style.display = 'block';
+        showActionButtons();
+        document.getElementById('save-receipt').disabled = true;
+      });
+    });
+
+    // Download Receipt as PDF using jsPDF and html2canvas
+    document.getElementById('download-pdf').addEventListener('click', function () {
+      const receiptElement = document.getElementById('receipt-container');
+      hideActionButtons();
+      html2canvas(receiptElement).then(function (canvas) {
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF('p', 'pt', 'a4');
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+        pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+        pdf.save('BMW_Booking_Receipt.pdf');
+        showActionButtons();
+      });
+    });
+
+    // Print Receipt functionality
+    document.getElementById('print-receipt').addEventListener('click', function () {
+      window.print();
+    });
+
+    // Show Share Modal on Share Receipt button click
+    document.getElementById('share-receipt').addEventListener('click', function () {
+      const shareModal = new bootstrap.Modal(document.getElementById('shareModal'));
+      shareModal.show();
+    });
+
+    // Share via WhatsApp
+    document.getElementById('shareWhatsApp').addEventListener('click', function () {
+      const shareMessage = "Here is my BMW booking receipt. Check it out:\nClick here to view your receipt: http://127.0.0.1:5500/receipt.html";
+      const whatsappUrl = 'https://wa.me/?text=' + encodeURIComponent(shareMessage);
+      window.open(whatsappUrl, '_blank');
+    });
+
+    // Share via Email
+    document.getElementById('shareEmail').addEventListener('click', function () {
+      const subject = encodeURIComponent("BMW Booking Receipt");
+      const body = encodeURIComponent("Here is my BMW booking receipt. Check it out:\nClick here to view your receipt: http://127.0.0.1:5500/receipt.html");
+      window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    });
+
+    // Copy Link functionality
+    document.getElementById('copyLink').addEventListener('click', function () {
+      const receiptURL = "http://127.0.0.1:5500/receipt.html";
+      navigator.clipboard.writeText(receiptURL).then(function () {
+        alert("Link copied to clipboard!");
+      }, function () {
+        alert("Failed to copy the link.");
+      });
+    });
+
+    // Back to Home functionality
+    document.getElementById('back-home').addEventListener('click', function () {
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

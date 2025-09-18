@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW Motors</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <section class="cover-page">
+        <video autoplay loop muted class="background-video">
+            <source src="The_4K(1440p).webm" type="video/mp4">
+        </video>
+        <header class="header">
+            <h1>BMW Motors</h1>
+        </header>
+        <div class="container">
+            <h2>Welcome to BMW Motors</h2>
+            <p>Experience the luxury and power of BMW with just a click.</p>
+            <div class="auth-buttons">
+                <button class="btn" onclick="openPopup('login-popup')">Login</button>
+                
+               
+            </div>
+        </div>
+    </section>
+
+    <div id="login-popup" class="popup">
+        <div class="popup-content">
+            <span class="close" onclick="closePopup('login-popup')">&times;</span>
+            <h2>Login</h2>
+            <input type="email" placeholder="Enter your email" required>
+            <input type="password" placeholder="Enter your password" required>
+            <button class="btn" onclick="submitForm('login-popup')">Login</button>
+        </div>
+    </div>
+
+    <div id="signup-popup" class="popup">
+        <div class="popup-content">
+            <span class="close" onclick="closePopup('signup-popup')">&times;</span>
+            <h2>Sign Up</h2>
+            <input type="text" placeholder="Enter your name" required>
+            <input type="email" placeholder="Enter your email" required>
+            <input type="password" placeholder="Create a password" required>
+            <button class="btn" onclick="submitForm('signup-popup')">Sign Up</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 BMW Motors. All rights reserved.</p>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!-- Tata Harrir-->
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card">
+          <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/139139/harrier-facelift-exterior-right-front-three-quarter-5.jpeg?isig=0&q=80" class="card-img-top" alt="Toyota Fortuner">
+          <div class="card-body">
+            <h5 class="card-title">Tata Harrir</h5>
+            <p class="card-text">Pros
+                The Tata Harrier gets a five-star safety rating from Global NCAP.
+                Gets a substantial styling overhaul that enhances its already imposing stance.
+                The slightly wider second row can easily seat three adults with ample room overall.
+                Strong performance owing to the more-than-adequate grunt; both inside and outside the city.
+                The Harrier is now offered with seven airbags and a slew of modern features.</p>
+          </div>
+        </div>
+      </div>
+      <!--Tata Safari  -->
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card">
+          <img src="https://imgd.aeplcdn.com/1056x594/n/ff8nqbb_1693421.jpg?q=80" class="card-img-top" alt="MG Gloster">
+          <div class="card-body">
+            <h5 class="card-title">Tata Safari</h5>
+            <p class="card-text">The Global NCAP has given the Tata Safari five stars for its safety.
+                Looks like a concept car and has a more modern stance than earlier.
+                The interior design of the Safari has been heavily revamped.
+                A long list of new-age features is available in the latest Safari.
+                Its third row can seat adults in reasonable comfort.</p>
+          </div>
+        </div>
+      </div>
+       <!-- Tata Nexon -->
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card">
+          <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/141867/nexon-exterior-right-front-three-quarter-71.jpeg?isig=0&q=80" class="card-img-top" alt="Toyota Fortuner">
+          <div class="card-body">
+            <h5 class="card-title">Tata Nexon</h5>
+            <p class="card-text">All-black cabin has been restyled and has lots of modern features.
+                Six airbags are standard, it has a 5-star safety rating.
+                Strong mid-range, high-speed stability, flexible gearbox.
+                The suspension setup offers an overall comfortable ride.
+                Exterior design is attractive, sharp and modern.</p>
+          </div>
+        </div>
+      </div>
+
+       <!-- Tata Punch -->
+       <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card">
+          <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/39015/punch-exterior-right-front-three-quarter-55.jpeg?isig=0&q=80" class="card-img-top" alt="Toyota Fortuner">
+          <div class="card-body">
+            <h5 class="card-title">Tata Punch</h5>
+            <p class="card-text">Fuel Type	Petrol
+                Engine	1199 cc
+                Transmission	Manual & Automatic (AMT)
+                Mileage (User Reported)	14 to 18 kmpl
+                Power	87 bhp @ 6000 rpm
+                Torque	115 Nm @ 3250 rpm
+                .</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tata Altroz -->
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card">
+          <img src="https://imgd.aeplcdn.com/370x208/n/cw/ec/32597/tata-altroz-right-front-three-quarter20.jpeg?q=80" alt="Toyota Fortuner">
+          <div class="card-body">
+            <h5 class="card-title"> Tata Altroz </h5>
+            <p class="card-text">Modern sharply designed exterior.
+                Reasonably spacious, ample rear legroom.
+                Engine options make driving relatively easy.
+                Light controls make easy work of city driving.
+                5-star safety rating enhances peace of mind ownership..</p>
+          </div>
+        </div>
+      </div>
+
+       <!-- Tata Curvv -->
+       <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card">
+          <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/139651/curvv-exterior-right-front-three-quarter.jpeg?isig=0&q=80" alt="Toyota Fortuner">
+          <div class="card-body">
+            <h5 class="card-title"> Tata Curvv </h5>
+            <p class="card-text">Long list of features.
+                Engine and gearbox options.
+                Expected to have a high safety rating.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add more cars similarly -->
+    </div>
+  </div>
